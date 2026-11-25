@@ -82,7 +82,7 @@ githerd [глобальные опции] merge <from> [to] [опции merge]
 3. Ищет рабочие копии в `--workspace` через
 
    [поиск рабочих копий](../../platform/git-working-copies-resolver.md)
-   и задаёт билдеру `--qn`, `--qp`, `--interactive` и критерий
+   и задаёт резолверу `--qn`, `--qp`, `--interactive` и критерий
       `HasBranch(<from>)`. Критерий через **GitCliRunner** проверяет
       локальную ветку вызовом `git rev-parse --verify --quiet` с операндом
       `refs/heads/<from>`. Код `0` — копия остаётся. Код `1` — ветки нет,

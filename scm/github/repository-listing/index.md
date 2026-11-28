@@ -47,7 +47,8 @@ SSOT строки `q` для базового list `GET /search/repositories`
    `--qa` без `=`, только `--has-branch`, сочетание только этих критериев,
    либо нет критериев отбора) — `q` равен `involves:@me`
    (репозитории, в которых участвует текущий пользователь). Это не ошибка
-   до HTTP.
+   до HTTP. Полнота такого набора для `--has-branch` —
+   [hub § GitHub][scm-repository-selection-has-branch-github].
 5. Значение `q` пишут в query string как собрали, без percent-encoding:
    `:` и `+` остаются символами. Иначе GitHub Search отвечает 422.
    К фрагментам из шагов 1–2 квалификатор шага 4 **не** добавляется.
@@ -66,7 +67,7 @@ SSOT строки `q` для базового list `GET /search/repositories`
 - Семантика argv, AND между `--q*`, разбор `--qt` / `--qa` — hub.
 - Поля карточки — [scm-repository-card][scm-repository-card], наполнение из list —
   [base-enumeration § карточка][base-enumeration-card].
-- Порядок фаз listing → enrichment — [scm/index.md](../../index.md).
+- Порядок фаз — [scm/index.md](../../index.md).
 
 <!-- LINKS -->
 [scm-repository-selection]: ../../../platform/scm-repository-selection.md
@@ -75,6 +76,7 @@ SSOT строки `q` для базового list `GET /search/repositories`
 [scm-repository-selection-qt]: ../../../platform/scm-repository-selection.md#qt-теги
 [scm-repository-selection-qa]: ../../../platform/scm-repository-selection.md#qa-атрибуты
 [scm-repository-selection-has-branch]: ../../../platform/scm-repository-selection.md#has-branch
+[scm-repository-selection-has-branch-github]: ../../../platform/scm-repository-selection.md#has-branch-github
 [scm-repository-selection-scm-search]: ../../../platform/scm-repository-selection.md#scm-search
 [scm-repository-card]: ../../../platform/scm-repository-card.md
 [base-enumeration-limits]: ../base-enumeration.md#ограничения-api

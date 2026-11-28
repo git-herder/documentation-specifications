@@ -1,7 +1,7 @@
 # Обогащение `branches` (GitHub)
 
-Дозагрузка поля `branches` после листинга. Смысл `--has-branch` —
-[hub § has-branch][hub-has-branch]. Поле карточки —
+Точечная проверка имён `--has-branch` после листинга и ранней клиентской
+фильтрации. Смысл флага — [hub § has-branch][hub-has-branch]. Поле карточки —
 [карточка § branches][card-branches].
 
 ## Когда включать
@@ -9,66 +9,65 @@
 После резолва задан хотя бы один `--has-branch`. Иначе задание **не**
 ставится в очередь, и в карточке остаётся `[]` из list.
 
-## HTTP {#список-веток}
+## HTTP {#проверка-ветки}
 
-Для **каждой** карточки репозитория в текущем наборе:
+Для **каждой** карточки репозитория в наборе **после ранней фильтрации**
+и для **каждого** имени набора `--has-branch` (после разбора в hub):
 
 1. Из `uid` карточки (`owner/repo`, [base-enumeration § uid][base-uid])
-   выделить `owner` и `repo` (первый `/`). Битый `uid` → поведение
-   [`--on-error`][cli-on-error] = `abort`.
-2. Собрать все страницы `GET /repos/{owner}/{repo}/branches`
-   ([list branches][github-list-branches]). В query только `per_page=100`
-   и номер `page`.
-3. Тело страницы — JSON-массив. Обход страниц:
-   1. Первый запрос — `page=1`.
-   2. Если в `Link` первой страницы есть `rel="last"`, из его URL берётся
-      номер последней страницы. При номере больше `1` запрашиваются страницы
-      `2 … last`.
-   3. Если `rel="last"` нет, а `rel="next"` есть, запросы идут по URL
-      `rel="next"`, пока такого URL нет.
-   4. Если нет ни `last`, ни `next`, достаточно тела первой страницы.
-4. Из страниц по порядку взять у элемента непустую строку `name`.
-   Повтор того же имени не добавлять: остаётся первое. Элемент без такой
-   строки пропустить.
-5. Поле `branches` карточки **полностью** заменить этим массивом. Пустой
-   перечень имён → `[]`.
+   выделить `owner` и `repo` (первый `/`). Битый `uid` — ошибка задания
+   (см. [ошибки](#ошибки-проверки-ветки-ошибки-проверки-ветки)).
+2. `GET /repos/{owner}/{repo}/branches/{branch}`
+   ([get a branch][github-get-branch]). `{branch}` — имя после
+   percent-encoding UTF-8; `/` в имени кодируют как `%2F`. Query не
+   добавлять.
+3. Код `200` и JSON-объект с непустой строкой `name` — имя **есть**. В
+   поле пишут это `name` (как в ответе). Нет такой строки — ошибка
+   задания.
+4. Код `404` — имени **нет**. В поле не пишут. Это не сбой объекта.
+5. Иной код или тело не JSON-объект — ошибка задания.
 
-Поле записывается один раз, когда собраны все страницы. Ошибка любой
-страницы оставляет карточку без этой записи: частичный список не пишется.
-Повтор — целое задание ([очередь][queue]), не отдельная страница.
+Полный список веток репозитория (`GET …/branches` без `{branch}`) **не**
+запрашивают.
 
-Заголовок `Link` — тот же механизм, что у list GitHub
-([base-enumeration § пагинация][base-pagination]). Тело страницы здесь —
-массив, не объект с `items`.
+Поле `branches` карточки **полностью** заменить массивом подтверждённых
+имён, когда проверены **все** имена набора. Ни одного `200` → `[]`.
+Повтор того же имени в наборе — одна проверка. Частичный массив при
+ошибке **не** пишут: повтор — целое задание ([очередь][queue]), не одно
+имя.
 
-## Ошибки списка веток
+## Ошибки проверки ветки {#ошибки-проверки-ветки}
 
-Повторы [`--retries-number`][cli-retries], затем [`--on-error`][cli-on-error]:
+Повторы [`--retries-number`][cli-retries], затем
+[`--on-error`][cli-on-error]:
 
 | `--on-error` | Действие |
 | ------------ | -------- |
 | `abort` | Стоп команды |
-| `continue` | У репозитория `branches` не меняем (`[]`); дальше |
+| `continue` | Карточку **исключить из отбора** как ошибку объекта (не как «ветки нет»); в поздний фильтр и в набор целей она не входит; дальше — остальные карточки |
 
-Код ответа не `200` или тело не JSON-массив — после повторов по таблице
-выше. Такой ответ не подменяется пустым списком веток.
+Код `404` в таблицу не входит. Сбой учитывают в журнале и в коде выхода
+команды при `continue` ([cli `--on-error`][cli-on-error],
+[hub § has-branch][hub-has-branch]).
 
 ## Не в этом файле
 
 - Разбор argv, набор имён и сравнение — hub.
 - Проверка на карточке —
-  [enumeration/has-branch.md](../repository-enumeration/has-branch.md).
+  [enumeration/has-branch.md][enumeration].
 - Кандидаты list и строка `q` —
-  [listing](../repository-listing/index.md).
-- Порядок фаз и прогресс очереди — [scm/index.md](../../index.md).
-  Шаг прогресса — пара «карточка × задание», не страница веток.
+  [listing][listing-index].
+- Порядок фаз и прогресс очереди — [scm/index.md][scm-index].
+  Шаг прогресса — пара «карточка × задание», не одно имя ветки.
 
 <!-- LINKS -->
 [hub-has-branch]: ../../../platform/scm-repository-selection.md#has-branch
 [card-branches]: ../../../platform/scm-repository-card.md#branches
 [base-uid]: ../base-enumeration.md#uid
-[base-pagination]: ../base-enumeration.md#пагинация
 [cli-retries]: ../../../cli/index.md#повторы-и---on-error
 [cli-on-error]: ../../../cli/index.md#--on-error
 [queue]: ../../../platform/retrying-queue.md
-[github-list-branches]: https://docs.github.com/en/rest/branches/branches?apiVersion=2026-03-10#list-branches
+[enumeration]: ../repository-enumeration/has-branch.md
+[listing-index]: ../repository-listing/index.md
+[scm-index]: ../../index.md
+[github-get-branch]: https://docs.github.com/en/rest/branches/branches?apiVersion=2026-03-10#get-a-branch

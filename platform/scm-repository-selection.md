@@ -73,10 +73,13 @@ Extension-флаги (только для одного `upstream` после р�
 | `github` | [options](../scm/github/repository-selection-options.md) | [base-enumeration](../scm/github/base-enumeration.md) (+ [карточка][scm-repository-card]) | [listing/index](../scm/github/repository-listing/index.md) | [enrichment/index](../scm/github/repository-enrichment/index.md) | [enumeration/index](../scm/github/repository-enumeration/index.md) |
 | `gitlab` | [options](../scm/gitlab/repository-selection-options.md) | [base-enumeration](../scm/gitlab/base-enumeration.md) (+ [карточка][scm-repository-card]) | [listing/index](../scm/gitlab/repository-listing/index.md) | [enrichment/index](../scm/gitlab/repository-enrichment/index.md) | [enumeration/index](../scm/gitlab/repository-enumeration/index.md) |
 
-Порядок фаз listing → enrichment → enumeration — [scm/index.md](../scm/index.md).
+Порядок фаз — [ADR-26112801][adr-early-filter] и
+[scm/index.md](../scm/index.md): после листинга сначала клиентские критерии
+по уже окончательным полям, затем дозагрузка **оставшихся** карточек, затем
+остальные клиентские критерии.
 **Listing** — server-side list; **enrichment** — дозагрузки полей карточки;
-**enumeration** — клиентская фильтрация (`qp`, `qn`, `qt`, `qa`, `has-branch`);
-[ADR-26102201][adr-hub-extension].
+**enumeration** — клиентская фильтрация (`qp`, `qn`, `qt`, `qa`,
+`has-branch`); [ADR-26102201][adr-hub-extension].
 
 Общие правила для extension (детали флагов — только в options; list —
 `repository-listing/<parameter>.md`; обогащение — `repository-enrichment/`; клиент —
@@ -290,8 +293,36 @@ Per-SCM server-side list — `scm/<upstream>/repository-listing/qa.md`; обог
 `GET /api/v4/projects` собирается без этого флага
 ([listing GitLab][gitlab-listing-index]).
 
-Дозагрузка имён — `scm/<upstream>/repository-enrichment/has-branch.md`.
-Проверка набора — `scm/<upstream>/repository-enumeration/has-branch.md`.
+Дозагрузка — точечная проверка **каждого** имени набора, не полный список
+веток репозитория:
+`scm/<upstream>/repository-enrichment/has-branch.md`. В поле `branches`
+попадают только имена, которые API подтвердил. Проверка набора —
+`scm/<upstream>/repository-enumeration/has-branch.md`.
+
+Сбой этой дозагрузки у карточки **не** означает «ветки нет»: при
+`--on-error continue` карточку исключают из отбора как **ошибку объекта**
+(журнал, код выхода команды — [cli `--on-error`][cli-on-error]); в итоговый
+набор и в JSON-отчёт она не входит. При `abort` — стоп команды. Успешный
+`404` («имени нет») — не сбой: имя в поле не пишут, карточку отдаёт
+клиентский фильтр.
+
+#### GitHub: полнота кандидатов {#has-branch-github}
+
+`--has-branch` **не** обещает полный набор организации или пользователя.
+Кандидаты — тот же list режима `--q*`. Если в `q` нет server-side фрагментов,
+GitHub Search подставляет `involves:@me` и обрезает выдачу (лимит Search,
+около 1000 результатов). Это **неполнота** выдачи, не успешный короткий
+список.
+
+Штатно задать владельца — `--qp` с точным login
+([listing qp][github-listing-qp]). Снять ограничение «связанные с текущим
+пользователем» — `--scope all` ([§ scope](#scope),
+[ADR-26102002][adr-saas-guard-scope]): на публичном SaaS это явный отказ от
+того ограничения и **может** расширить кандидатов (в том числе репозитории
+организации, в которых текущий пользователь не участвует). На GitHub Search
+сам `--scope` фрагментов в `q` не добавляет
+([listing scope][github-listing-scope]); потолок Search `--scope all` **не**
+снимает. Без `--qp` `--scope all` не даёт полный каталог GitHub.
 
 #### Профиль
 
@@ -360,25 +391,28 @@ flowchart TD
   branch{Задан scm-search?}
   native[Листинг scm-search]
   listing[Листинг server-side]
-  enrich[Обогащение всех карточек]
-  eval[Enumeration клиент]
+  early[Ранняя клиентская фильтрация]
+  enrich[Обогащение оставшихся карточек]
+  late[Поздняя клиентская фильтрация]
   out[Набор целей команды]
 
   resolve --> validate
   validate --> branch
   branch -->|да| native --> out
-  branch -->|нет| listing --> enrich --> eval --> out
+  branch -->|нет| listing --> early --> enrich --> late --> out
 ```
 
 1. Резолв параметров отбора и SCM-контекста.
 2. Проверка: задан хотя бы один критерий; нет конфликта `scm-search` с
    `--qp`, `--qn`, `--qt`, `--qa`, `--has-branch`.
-3. Ветка **`--scm-search`** — один листинг в адаптере; иначе **сначала** листинг с
-   учётом `--scope` и extension-модификаторов, **затем** обогащение **всех** карточек,
-   **затем** клиентская фильтрация `qp`, `qn`, `qt`, `qa`, `has-branch`
-   ([ADR-26102001][adr-local-eval]).
-   На GitHub `--qp`/`--qn` участвуют в **листинге** (Search `q`), а не в локальной оценке
-   hub выше.
+3. Ветка **`--scm-search`** — один листинг в адаптере; иначе листинг с
+   учётом `--scope` и extension-модификаторов, **затем** ранняя клиентская
+   фильтрация по полям, которые list уже заполнил окончательно, **затем**
+   обогащение **оставшихся** карточек, **затем** поздняя клиентская
+   фильтрация (`has-branch` и прочие критерии по дозагруженным полям)
+   ([ADR-26112801][adr-early-filter], [ADR-26102001][adr-local-eval]).
+   На GitHub `--qp`/`--qn` участвуют в **листинге** (Search `q`), а не в
+   локальной оценке hub выше.
 
 ## Журнал `--debug`
 
@@ -442,9 +476,11 @@ flowchart TD
   ошибка разбора; для `!=` ключ обязан существовать в `properties`; порядковые операторы —
   лексикографическое сравнение канонических строк ([карточка][scm-repository-card]).
 - `has-branch`: одно имя на вхождение флага; набор имён связан **AND**; пустое
-  имя и пустой массив — ошибка разбора; сравнение — равенство строк UTF-8
-  ([§ has-branch](#has-branch), поле —
-  [карточка][scm-repository-card-branches]).
+  имя и пустой массив — ошибка разбора; сравнение — равенство строк UTF-8;
+  в карточку пишут только подтверждённые имена; сбой дозагрузки — ошибка
+  объекта, не «ветки нет» ([§ has-branch](#has-branch), поле —
+  [карточка][scm-repository-card-branches]). На GitHub критерий не обещает
+  полный набор организации ([§ полнота](#has-branch-github)).
 - Профиль и argv для одного ключа **не смешиваются**.
 
 ## Не описывать здесь
@@ -467,10 +503,14 @@ flowchart TD
 [adr-saas-guard]: ../../../ADR/ADR-26102002-public-saas-scm-affiliation-guard.md
 [adr-saas-guard-scope]: ../../../ADR/ADR-26102002-public-saas-scm-affiliation-guard.md#scope-public-saas
 [adr-hub-extension]: ../../../ADR/ADR-26102201-scm-selection-hub-extension-specs.md
+[adr-early-filter]: ../../../ADR/ADR-26112801-scm-filter-before-enrich.md
 [scm-repository-card]: scm-repository-card.md
 [scm-repository-card-branches]: scm-repository-card.md#branches
 [gitlab-listing-index]: ../scm/gitlab/repository-listing/index.md
 [github-listing-q-build]: ../scm/github/repository-listing/index.md#сборка-q
+[github-listing-qp]: ../scm/github/repository-listing/qp.md
+[github-listing-scope]: ../scm/github/repository-listing/scope.md
 [github-enumeration-index]: ../scm/github/repository-enumeration/index.md
 [github-base-limits]: ../scm/github/base-enumeration.md#ограничения-api
+[cli-on-error]: ../cli/index.md#--on-error
 [logging]: logging.md#debug

@@ -92,7 +92,7 @@ current = min(page × per_page, X-Total)
 | `url`         | `web_url`             | Значение как UTF-8 string. Пустое, null или отсутствие — [карточка § url](../../platform/scm-repository-card.md#url)                                                                                                                                 |
 | `labels`      | `topics`              | Каждый элемент `topics` → одна строка в `labels`; нет `topics` или пустой массив — `[]`. При резолве `qt` итоговое `labels` задаёт [enrichment/qt.md](repository-enrichment/qt.md) (не смешивать с topics). Без `qt` — только из `topics`, как выше. |
 | `properties`  | —                     | Из ответа list — `{}`. Наполнение — [enrichment/qa.md](repository-enrichment/qa.md)                                                                                                                                                                  |
-| `branches`    | —                     | Из ответа list — `[]`. При `--has-branch` перечень имён записывает [enrichment/has-branch.md](repository-enrichment/has-branch.md)                                                                                                                   |
+| `branches`    | —                     | Из ответа list — `[]`. При `--has-branch` подтверждённые имена пишет [enrichment/has-branch.md](repository-enrichment/has-branch.md)                                                                                                                |
 
 ### uid {#uid}
 

@@ -1,6 +1,7 @@
 # Реестр обогащения карточек (GitLab)
 
-HTTP-дозагрузки полей [карточки][scm-repository-card] после листинга.
+HTTP-дозагрузки полей [карточки][scm-repository-card] после листинга и
+ранней клиентской фильтрации.
 Оркестрация (порядок фаз, прогресс) — [scm/index.md][scm-index];
 листинг — [repository-listing/][listing-index].
 

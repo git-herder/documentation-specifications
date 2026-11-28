@@ -1,7 +1,7 @@
 # Обогащение `branches` (GitLab)
 
-Дозагрузка поля `branches` после листинга. Смысл `--has-branch` —
-[hub § has-branch][hub-has-branch]. Поле карточки —
+Точечная проверка имён `--has-branch` после листинга и ранней клиентской
+фильтрации. Смысл флага — [hub § has-branch][hub-has-branch]. Поле карточки —
 [карточка § branches][card-branches].
 
 ## Когда включать
@@ -11,26 +11,32 @@
 
 ## HTTP
 
-Для **каждой** карточки проекта в текущем наборе:
+Для **каждой** карточки проекта в наборе **после ранней фильтрации** и
+для **каждого** имени набора `--has-branch` (после разбора в hub):
 
-1. `GET /api/v4/projects/:id/repository/branches`
-   ([list repository branches][gitlab-branches]). В `:id` — числовой `uid`
-   карточки. В query только `per_page=100` и `page`.
-2. Обход страниц — [base-enumeration § пагинация][base-pagination]
-   (`page`, `X-Total`, `X-Total-Pages`) при `per_page=100`. Шкала прогресса
-   по `X-Total` из того раздела относится к list проектов. Шаг прогресса
-   этого задания — пара «карточка × задание» ([scm/index.md][scm-index]).
-3. Тело страницы — JSON-массив. Страницы склеиваются по порядку номеров.
-4. У элемента взять непустую строку `name`. Повтор того же имени не
-   добавлять: остаётся первое. Элемент без такой строки пропустить.
-5. Поле `branches` **полностью** заменить этим массивом. Пустой перечень
-   имён → `[]`.
+1. `GET /api/v4/projects/:id/repository/branches/:branch`
+   ([get a single repository branch][gitlab-get-branch]). В `:id` —
+   числовой `uid` карточки. `:branch` — имя после percent-encoding UTF-8;
+   `/` в имени кодируют как `%2F`. Query не добавлять.
+2. Код `200` и JSON-объект с непустой строкой `name` — имя **есть**. В
+   поле пишут это `name` (как в ответе). Нет такой строки — ошибка
+   задания.
+3. Код `404` — имени **нет**. В поле не пишут. Это не сбой объекта.
+4. Иной код или тело не JSON-объект — ошибка задания.
 
-Поле записывается один раз, когда собраны все страницы. Ошибка любой
-страницы оставляет карточку без этой записи: частичный список не пишется.
-Повтор — целое задание ([очередь][queue]), не отдельная страница.
+Полный список веток проекта (`GET …/repository/branches` без `:branch`)
+**не** запрашивают.
 
-## Ошибки `GET …/repository/branches`
+Поле `branches` **полностью** заменить массивом подтверждённых имён,
+когда проверены **все** имена набора. Ни одного `200` → `[]`. Повтор
+того же имени в наборе — одна проверка. Частичный массив при ошибке
+**не** пишут: повтор — целое задание ([очередь][queue]), не одно имя.
+
+Шкала прогресса по `X-Total` из [base-enumeration § пагинация][base-pagination]
+относится к list проектов. Шаг прогресса этого задания — пара
+«карточка × задание» ([scm/index.md][scm-index]).
+
+## Ошибки `GET …/repository/branches/:branch`
 
 Повторы — [`--retries-number`][cli-retries], затем
 [`--on-error`][cli-on-error]:
@@ -38,18 +44,18 @@
 | `--on-error` | Действие |
 | ------------ | -------- |
 | `abort` | Стоп команды |
-| `continue` | У этого проекта `branches` не меняем (остаётся `[]`); идём дальше |
+| `continue` | Карточку **исключить из отбора** как ошибку объекта (не как «ветки нет»); в поздний фильтр и в набор целей она не входит; дальше — остальные проекты |
 
-Код ответа не `200` или тело не JSON-массив — после повторов по таблице
-выше. Пустой перечень веток записывается только при коде `200` и пустом
-массиве имён.
+Код `404` в таблицу не входит. Сбой учитывают в журнале и в коде выхода
+команды при `continue` ([cli `--on-error`][cli-on-error],
+[hub § has-branch][hub-has-branch]).
 
 ## Не здесь
 
 - Разбор argv, набор имён и сравнение — hub.
 - Проверка на карточке —
-  [enumeration/has-branch.md](../repository-enumeration/has-branch.md).
-- Query list проектов — [listing](../repository-listing/index.md).
+  [enumeration/has-branch.md][enumeration].
+- Query list проектов — [listing][listing-index].
 - Порядок фаз — [scm/index.md][scm-index].
 
 <!-- LINKS -->
@@ -60,4 +66,6 @@
 [cli-retries]: ../../../cli/index.md#повторы-и---on-error
 [cli-on-error]: ../../../cli/index.md#--on-error
 [queue]: ../../../platform/retrying-queue.md
-[gitlab-branches]: https://docs.gitlab.com/api/branches/#list-repository-branches
+[enumeration]: ../repository-enumeration/has-branch.md
+[listing-index]: ../repository-listing/index.md
+[gitlab-get-branch]: https://docs.gitlab.com/api/branches/#get-a-single-repository-branch

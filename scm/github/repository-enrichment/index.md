@@ -1,6 +1,7 @@
 # Реестр обогащения карточек (GitHub)
 
-HTTP-дозагрузки полей [карточки][scm-repository-card] после листинга.
+HTTP-дозагрузки полей [карточки][scm-repository-card] после листинга и
+ранней клиентской фильтрации.
 Оркестрация — [scm/index.md][scm-index]; листинг —
 [repository-listing/][listing-index].
 

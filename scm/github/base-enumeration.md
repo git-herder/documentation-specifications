@@ -104,7 +104,7 @@ GitHub для list использует **keyset-based** пагинацию че
 | `url`         | `html_url`           | Значение как UTF-8 string. Пустое, null или отсутствие — [карточка § url][scm-repository-card-url] |
 | `labels`      | `topics`             | Каждый элемент `topics` → одна строка в `labels`; нет `topics` или пустой массив — `[]` |
 | `properties`  | —                    | Из ответа list — `{}`. При `--qa` — [enrichment qa][enrichment-qa] |
-| `branches`    | —                    | Из ответа list — `[]`. При `--has-branch` — [enrichment has-branch][enrichment-has-branch] |
+| `branches`    | —                    | Из ответа list — `[]`. При `--has-branch` подтверждённые имена пишет [enrichment has-branch][enrichment-has-branch] |
 
 ### uid {#uid}
 

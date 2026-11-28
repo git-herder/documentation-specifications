@@ -11,8 +11,9 @@
 ## Данные на карточке
 
 Поле **`branches`**: при заданном `has-branch` после резолва его записывает
-[enrichment/has-branch.md][enrichment]. Иначе в карточке `[]` из
-[base-enumeration § карточка][base-card].
+[enrichment/has-branch.md][enrichment] (только подтверждённые имена).
+Иначе в карточке `[]` из [base-enumeration § карточка][base-card].
+Карточка со сбоем этой дозагрузки в этот фильтр **не** попадает.
 
 ## Алгоритм
 
@@ -22,7 +23,7 @@
 
 ## Не здесь
 
-- HTTP и страницы списка веток — [enrichment/has-branch.md][enrichment].
+- HTTP точечной проверки — [enrichment/has-branch.md][enrichment].
 - Сборка `q` — [listing][listing-index].
 
 <!-- LINKS -->

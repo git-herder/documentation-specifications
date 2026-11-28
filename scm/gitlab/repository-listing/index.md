@@ -22,7 +22,7 @@ CLI → HTTP (server-side list). [base-enumeration.md](../base-enumeration.md),
 Обогащение карточек после листинга —
 [repository-enrichment/index.md](../repository-enrichment/index.md).
 
-Порядок фаз listing → enrichment — [scm/index.md](../../index.md).
+Порядок фаз — [scm/index.md](../../index.md).
 
 <!-- LINKS -->
 [scm-repository-selection]: ../../../platform/scm-repository-selection.md

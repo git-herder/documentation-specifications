@@ -12,9 +12,6 @@
 Поле **`labels`**: из Search list ([base-enumeration § карточка](../base-enumeration.md#карточка-репозитория),
 [listing/qt.md](../repository-listing/qt.md)).
 
-При резолве **`qa`**: поле **`properties`** — [enrichment/qa.md](../repository-enrichment/qa.md);
-иначе `{}` как в [base-enumeration § карточка](../base-enumeration.md#карточка-репозитория).
-
 ## Алгоритм
 
 Для каждого `--qt` после резолва (разбор — hub § qt):
@@ -26,8 +23,7 @@
 
 Сравнение *имени* с элементами `labels` — **точное**, с учётом регистра.
 
-Несколько `--qt` — **AND** (hub). То же AND с клиентской частью `--qa`,
-с `--has-branch` и с `--has-diff`.
+Несколько `--qt` — **AND**. С остальными критериями — тоже **AND** (hub).
 
 <!-- LINKS -->
 [scm-repository-selection-qt]: ../../../platform/scm-repository-selection.md#qt-теги

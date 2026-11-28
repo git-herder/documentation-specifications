@@ -74,8 +74,8 @@ View **SCM Listing**, view **SCM Enrichment** и процесс `id-649305ae`
    листинга и не для отсеянных на шаге 2). Активные задания — тот же реестр
    обогащения.
 4. **Поздняя клиентская фильтрация** — **после** обогащения: оставшиеся
-   критерии enumeration (поля, которые шаг 3 записал), в том числе
-   `--has-branch` и `--has-diff`. **RetryingQueue не используется.**
+   критерии enumeration (поля, которые шаг 3 записал).
+   **RetryingQueue не используется.**
 
    Композиция — AND обоих проходов ([hub][hub]). Если активных заданий
    обогащения нет, шаг 3 пустой, шаги 2 и 4 — один логический проход. Если
@@ -111,10 +111,9 @@ View **SCM Listing**, view **SCM Enrichment** и процесс `id-649305ae`
   задание, не отдельный HTTP-запрос. Правила повтора — [спека очереди][queue].
 - **Прогресс-бар** двигается **на каждую** пару карточка + задание.
 - Тела HTTP — файлы `repository-enrichment/<parameter>.md`.
-- Сбой пары и `--on-error` — в файле задания. Для `has-branch` и
-  `has-diff` сбойная карточка **не** идёт в позднюю фильтрацию и **не**
-  входит в набор целей ([hub § has-branch][hub-has-branch],
-  [hub § has-diff][hub-has-diff]).
+- Сбой пары и `--on-error` — в файле задания. Если там карточка исключается
+  из отбора, она **не** идёт в позднюю фильтрацию и **не** входит в набор
+  целей.
 
 ### Клиентская фильтрация
 
@@ -122,8 +121,8 @@ View **SCM Listing**, view **SCM Enrichment** и процесс `id-649305ae`
   неё. Оба — синхронный проход по карточкам
   ([enumeration][enumeration-github]).
 - **RetryingQueue не используется**; сетевых запросов на этих шагах нет.
-- Отсев фильтра (критерий не совпал) — не ошибка объекта. Сбой дозагрузки
-  `has-branch` или `has-diff` — ошибка объекта, см. выше.
+- Отсев фильтра (критерий не совпал) — не ошибка объекта. Сбой дозагрузки —
+  по файлу задания, см. выше.
 
 ## Ветка `--scm-search`
 
@@ -162,8 +161,6 @@ View **SCM Listing**, view **SCM Enrichment** и процесс `id-649305ae`
 [adr-hub]: ../../../ADR/ADR-26102201-scm-selection-hub-extension-specs.md
 [adr-early-filter]: ../../../ADR/ADR-26112801-scm-filter-before-enrich.md
 [adr-layout]: ../../../ADR/ADR-26110801-go-package-layout.md
-[hub-has-branch]: ../platform/scm-repository-selection.md#has-branch
-[hub-has-diff]: ../platform/scm-repository-selection.md#has-diff
 [adr-saas]: ../../../ADR/ADR-26102002-public-saas-scm-affiliation-guard.md
 [queue]: ../platform/retrying-queue.md
 [transport]: ../platform/scm-http-transport.md

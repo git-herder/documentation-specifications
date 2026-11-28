@@ -122,8 +122,7 @@ current = min(page × per_page, X-Total)
 
 - Таблицы переносимых и extension-опций CLI — [hub](../../platform/scm-repository-selection.md) и
 [repository-selection-options.md](repository-selection-options.md).
-- Клиентская фильтрация `--qp`, `--qn`, `--qt`, `--qa`, `--has-branch`,
-  `--has-diff` —
-[repository-enumeration/](repository-enumeration/index.md).
+- Клиентская фильтрация —
+  [repository-enumeration/](repository-enumeration/index.md).
 - Пошаговые HTTP-дозагрузки полей карточки — [repository-enrichment/](repository-enrichment/index.md).
 - Реализацию в `application/`.

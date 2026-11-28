@@ -12,12 +12,6 @@
 
 Поле **`path`**: [base-enumeration § карточка](../base-enumeration.md#карточка-репозитория).
 
-При резолве **`qt`**: **`labels`** — [enrichment/qt.md](../repository-enrichment/qt.md);
-иначе из `topics` в base-enumeration § карточка.
-
-При резолве **`qa`**: **`properties`** — [enrichment/qa.md](../repository-enrichment/qa.md);
-иначе `{}` как в [base-enumeration § карточка](../base-enumeration.md#карточка-репозитория).
-
 ## Алгоритм
 
 Для каждого `--qp` после резолва:
@@ -27,8 +21,7 @@
    в строке `path` (как есть, без доп. нормализации).
 3. **Не собрался** — hub: считать условие проверкой **вхождения подстроки** в `path`.
 
-Несколько `--qp` — **AND** друг с другом и с `--qn`, `--qt`, `--qa`,
-`--has-branch`, `--has-diff`.
+Несколько `--qp` — **AND** друг с другом и с остальными критериями (hub).
 
 Подробности регэкп / подстроки — только hub, здесь не повторяем.
 

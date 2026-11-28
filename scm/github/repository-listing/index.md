@@ -31,9 +31,9 @@ SSOT строки `q` для базового list `GET /search/repositories`
 | [qp.md](qp.md) | После резолва есть хотя бы один `--qp` |
 | [qn.md](qn.md) | После резолва есть хотя бы один `--qn` |
 | [qa.md](qa.md) | После резолва есть `--qa` с оператором `=` (разбор — hub) |
-| [qt.md](qt.md) | **Не** добавляет фрагментов в `q` |
-| `--has-branch` | **Не** добавляет фрагментов в `q` ([hub § has-branch][scm-repository-selection-has-branch]) |
-| `--has-diff` | **Не** добавляет фрагментов в `q` ([hub § has-diff][scm-repository-selection-has-diff]) |
+
+Фрагменты в `q` дают только строки этой таблицы. Остальные критерии отбора
+в `q` не пишутся.
 
 ### Алгоритм
 
@@ -44,12 +44,9 @@ SSOT строки `q` для базового list `GET /search/repositories`
 3. Собрать **одну** строку: все фрагменты из шагов 1–2, конкатенация через символ
    `+` (AND в синтаксисе GitHub Search). Порядок фрагментов и видов `--q*` **не**
    нормативен.
-4. Если после шагов 1–2 **нет ни одного** фрагмента (только `--qt`, только
-   `--qa` без `=`, только `--has-branch`, только `--has-diff`, сочетание
-   только этих критериев,
-   либо нет критериев отбора) — `q` равен `involves:@me`
-   (репозитории, в которых участвует текущий пользователь). Это не ошибка
-   до HTTP. Полнота такого набора для `--has-branch` и `--has-diff` —
+4. Если после шагов 1–2 **нет ни одного** фрагмента — `q` равен
+   `involves:@me` (репозитории, в которых участвует текущий пользователь).
+   Это не ошибка до HTTP. Полнота такой выдачи —
    [hub § GitHub][scm-repository-selection-has-branch-github].
 5. Значение `q` пишут в query string как собрали, без percent-encoding:
    `:` и `+` остаются символами. Иначе GitHub Search отвечает 422.
@@ -66,7 +63,7 @@ SSOT строки `q` для базового list `GET /search/repositories`
 
 ## Не здесь
 
-- Семантика argv, AND между `--q*`, разбор `--qt` / `--qa` — hub.
+- Семантика argv, композиция критериев и разбор значений — hub.
 - Поля карточки — [scm-repository-card][scm-repository-card], наполнение из list —
   [base-enumeration § карточка][base-enumeration-card].
 - Порядок фаз — [scm/index.md](../../index.md).
@@ -77,8 +74,6 @@ SSOT строки `q` для базового list `GET /search/repositories`
 [scm-repository-selection-qp-qn]: ../../../platform/scm-repository-selection.md#qp-и-qn
 [scm-repository-selection-qt]: ../../../platform/scm-repository-selection.md#qt-теги
 [scm-repository-selection-qa]: ../../../platform/scm-repository-selection.md#qa-атрибуты
-[scm-repository-selection-has-branch]: ../../../platform/scm-repository-selection.md#has-branch
-[scm-repository-selection-has-diff]: ../../../platform/scm-repository-selection.md#has-diff
 [scm-repository-selection-has-branch-github]: ../../../platform/scm-repository-selection.md#has-branch-github
 [scm-repository-selection-scm-search]: ../../../platform/scm-repository-selection.md#scm-search
 [scm-repository-card]: ../../../platform/scm-repository-card.md

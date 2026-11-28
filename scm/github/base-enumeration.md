@@ -51,11 +51,9 @@ Query-параметры list (кроме правил сборки `q`):
 
 Лимит выдачи Search API — [github-search-repositories].
 
-Клиентская фильтрация: `--qt`, `--qa` (частично), `--has-branch`,
-`--has-diff` —
-[enumeration/][enumeration-index].
-`--qp`, `--qn` — только Search `q` ([listing/][listing-index]), см.
-[enumeration § назначение][enumeration-scope].
+Клиентская фильтрация — [enumeration/][enumeration-index]
+([назначение каталога][enumeration-scope]). Что уходит в Search `q` —
+[listing/][listing-index].
 
 ## Пагинация
 
@@ -118,10 +116,8 @@ GitHub для list использует **keyset-based** пагинацию че
 
 - Таблицы переносимых и extension-опций CLI — [hub][scm-repository-selection] и
   [repository-selection-options.md][github-options].
-- Клиентская фильтрация `--qt`, `--qa`, `--has-branch`, `--has-diff` (и
-  реестр
-  «только client-side») —
-  [repository-enumeration/][enumeration-index]. `--qp`, `--qn` — только листинг.
+- Клиентская фильтрация —
+  [repository-enumeration/][enumeration-index].
 - Пошаговые HTTP-дозагрузки полей карточки —
   [repository-enrichment/][enrichment-index].
 - Реализацию в `application/`.

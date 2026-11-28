@@ -16,6 +16,7 @@ HTTP-дозагрузки полей [карточки][scm-repository-card] п�
 | `labels` | [qt.md](qt.md) | задан хотя бы один `--qt` |
 | `properties` | [qa.md](qa.md) | задан хотя бы один `--qa` |
 | `branches` | [has-branch.md](has-branch.md) | задан хотя бы один `--has-branch` |
+| `hasDiff` | [has-diff.md](has-diff.md) | задан `--has-diff` |
 
 <!-- LINKS -->
 [scm-repository-card]: ../../../platform/scm-repository-card.md

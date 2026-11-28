@@ -33,6 +33,7 @@ SSOT строки `q` для базового list `GET /search/repositories`
 | [qa.md](qa.md) | После резолва есть `--qa` с оператором `=` (разбор — hub) |
 | [qt.md](qt.md) | **Не** добавляет фрагментов в `q` |
 | `--has-branch` | **Не** добавляет фрагментов в `q` ([hub § has-branch][scm-repository-selection-has-branch]) |
+| `--has-diff` | **Не** добавляет фрагментов в `q` ([hub § has-diff][scm-repository-selection-has-diff]) |
 
 ### Алгоритм
 
@@ -44,10 +45,11 @@ SSOT строки `q` для базового list `GET /search/repositories`
    `+` (AND в синтаксисе GitHub Search). Порядок фрагментов и видов `--q*` **не**
    нормативен.
 4. Если после шагов 1–2 **нет ни одного** фрагмента (только `--qt`, только
-   `--qa` без `=`, только `--has-branch`, сочетание только этих критериев,
+   `--qa` без `=`, только `--has-branch`, только `--has-diff`, сочетание
+   только этих критериев,
    либо нет критериев отбора) — `q` равен `involves:@me`
    (репозитории, в которых участвует текущий пользователь). Это не ошибка
-   до HTTP. Полнота такого набора для `--has-branch` —
+   до HTTP. Полнота такого набора для `--has-branch` и `--has-diff` —
    [hub § GitHub][scm-repository-selection-has-branch-github].
 5. Значение `q` пишут в query string как собрали, без percent-encoding:
    `:` и `+` остаются символами. Иначе GitHub Search отвечает 422.
@@ -76,6 +78,7 @@ SSOT строки `q` для базового list `GET /search/repositories`
 [scm-repository-selection-qt]: ../../../platform/scm-repository-selection.md#qt-теги
 [scm-repository-selection-qa]: ../../../platform/scm-repository-selection.md#qa-атрибуты
 [scm-repository-selection-has-branch]: ../../../platform/scm-repository-selection.md#has-branch
+[scm-repository-selection-has-diff]: ../../../platform/scm-repository-selection.md#has-diff
 [scm-repository-selection-has-branch-github]: ../../../platform/scm-repository-selection.md#has-branch-github
 [scm-repository-selection-scm-search]: ../../../platform/scm-repository-selection.md#scm-search
 [scm-repository-card]: ../../../platform/scm-repository-card.md

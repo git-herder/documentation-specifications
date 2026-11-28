@@ -87,8 +87,8 @@ report:
 
 Что означают ключи, которых нет в [таблице глобальных флагов](../cli/index.md)
 (например `root`), — в спеках **конкретных** команд. Критерии SCM-отбора
-(`qp`, `qn`, `qt`, `qa`, `has-branch`, `scm-search`, `scope`; GitLab —
-`include-inactive` в
+(`qp`, `qn`, `qt`, `qa`, `has-branch`, `has-diff`, `scm-search`,
+`scope`; GitLab — `include-inactive` в
 [extension](../scm/gitlab/repository-selection-options.md)) —
 [scm-repository-selection.md](scm-repository-selection.md).
 

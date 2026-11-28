@@ -75,7 +75,7 @@ View **SCM Listing**, view **SCM Enrichment** и процесс `id-649305ae`
    обогащения.
 4. **Поздняя клиентская фильтрация** — **после** обогащения: оставшиеся
    критерии enumeration (поля, которые шаг 3 записал), в том числе
-   `--has-branch`. **RetryingQueue не используется.**
+   `--has-branch` и `--has-diff`. **RetryingQueue не используется.**
 
    Композиция — AND обоих проходов ([hub][hub]). Если активных заданий
    обогащения нет, шаг 3 пустой, шаги 2 и 4 — один логический проход. Если
@@ -111,9 +111,10 @@ View **SCM Listing**, view **SCM Enrichment** и процесс `id-649305ae`
   задание, не отдельный HTTP-запрос. Правила повтора — [спека очереди][queue].
 - **Прогресс-бар** двигается **на каждую** пару карточка + задание.
 - Тела HTTP — файлы `repository-enrichment/<parameter>.md`.
-- Сбой пары и `--on-error` — в файле задания. Для `has-branch` сбойная
-  карточка **не** идёт в позднюю фильтрацию и **не** входит в набор целей
-  ([hub § has-branch][hub-has-branch]).
+- Сбой пары и `--on-error` — в файле задания. Для `has-branch` и
+  `has-diff` сбойная карточка **не** идёт в позднюю фильтрацию и **не**
+  входит в набор целей ([hub § has-branch][hub-has-branch],
+  [hub § has-diff][hub-has-diff]).
 
 ### Клиентская фильтрация
 
@@ -122,7 +123,7 @@ View **SCM Listing**, view **SCM Enrichment** и процесс `id-649305ae`
   ([enumeration][enumeration-github]).
 - **RetryingQueue не используется**; сетевых запросов на этих шагах нет.
 - Отсев фильтра (критерий не совпал) — не ошибка объекта. Сбой дозагрузки
-  `has-branch` — ошибка объекта, см. выше.
+  `has-branch` или `has-diff` — ошибка объекта, см. выше.
 
 ## Ветка `--scm-search`
 
@@ -162,6 +163,7 @@ View **SCM Listing**, view **SCM Enrichment** и процесс `id-649305ae`
 [adr-early-filter]: ../../../ADR/ADR-26112801-scm-filter-before-enrich.md
 [adr-layout]: ../../../ADR/ADR-26110801-go-package-layout.md
 [hub-has-branch]: ../platform/scm-repository-selection.md#has-branch
+[hub-has-diff]: ../platform/scm-repository-selection.md#has-diff
 [adr-saas]: ../../../ADR/ADR-26102002-public-saas-scm-affiliation-guard.md
 [queue]: ../platform/retrying-queue.md
 [transport]: ../platform/scm-http-transport.md

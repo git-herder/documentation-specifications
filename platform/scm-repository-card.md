@@ -18,8 +18,8 @@ listing / enrichment / enumeration: [ADR-26102201][adr-hub-extension].
 ## Назначение
 
 SCM-адаптер **наполняет** карточку для каждого репозитория в выборке. Карточка —
-вход для клиентской фильтрации `--qp`, `--qn`, `--qt`, `--qa`, `--has-branch`
-и для JSON-вывода
+вход для клиентской фильтрации `--qp`, `--qn`, `--qt`, `--qa`, `--has-branch`,
+`--has-diff` и для JSON-вывода
 команд, которые явно ссылаются на эту спеку (например [report](../cli/report/index.md)).
 
 Правила native API → поля карточки из list — **только** в
@@ -38,12 +38,13 @@ SCM-адаптер **наполняет** карточку для каждого
 | `labels` | массив string | Каждый элемент — один **тег** (или native-аналог, сведённый к строке тега) в UTF-8. Пустой массив `[]`, если тегов нет. Порядок **не** нормативен; повторы допустимы. Маппинг native → строки — `base-enumeration` per `upstream`. |
 | `properties` | объект string → scalar | Ключ — UTF-8 string (имя property). Значение — ровно один scalar: string, number (JSON number), boolean или **date** (JSON string). **Date** в карточке — профиль **data-timestamp** ([ADR-26101704][adr-timestamp]). Пустой объект `{}`, если custom properties нет. |
 | `branches` | массив string | Имена веток, UTF-8: те из `--has-branch`, чьё существование API подтвердил. Пустой массив `[]`, пока задание обогащения не записало поле или если ни одно запрошенное имя не подтверждено. Порядок **не** нормативен. Повтор одного имени в поле **не** хранится. Смысл `[]` — [ниже](#branches). |
+| `hasDiff` | boolean | Признак различия пары `--has-diff`. `false`, пока задание обогащения не записало поле, если различия нет или реф не найден. Смысл — [ниже](#hasdiff). |
 
 ## JSON
 
-Нормативная сериализация — один JSON-объект с **ровно** восемью ключами
+Нормативная сериализация — один JSON-объект с **ровно** девятью ключами
 верхнего уровня: `uid`, `name`, `path`, `url`, `description`, `labels`,
-`properties`, `branches`.
+`properties`, `branches`, `hasDiff`.
 Типы — как в таблице.
 
 Пример (GitHub-подобный `uid` — строка):
@@ -69,7 +70,8 @@ SCM-адаптер **наполняет** карточку для каждого
   "branches": [
     "main",
     "feature/foo-bar"
-  ]
+  ],
+  "hasDiff": false
 }
 ```
 
@@ -85,6 +87,7 @@ SCM-адаптер **наполняет** карточку для каждого
 | `--qt` | `labels` |
 | `--qa` | `properties` |
 | `--has-branch` | `branches` |
+| `--has-diff` | `hasDiff` |
 
 ### `qt` и `labels`
 
@@ -129,6 +132,23 @@ Per-SCM алгоритм — `scm/<upstream>/repository-enumeration/qa.md`.
 Наполнение — `scm/<upstream>/repository-enrichment/has-branch.md`. Проверка
 набора — `scm/<upstream>/repository-enumeration/has-branch.md`.
 
+### `has-diff` и `hasDiff` {#hasdiff}
+
+Критерий `--has-diff` —
+[hub § has-diff][scm-repository-selection-has-diff]
+(одна пара, разбор argv, режимы — только в hub). Поле карточки —
+`hasDiff`.
+
+Пока задание обогащения `hasDiff` не записало поле, значение `false` не
+сообщает, различаются ли рефы. После **успешной** записи `true` — различие
+есть, `false` — различия нет, в том числе когда реф не найден.
+
+Сбой задания не оставляет карточку в отборе с `false`: её исключают как
+ошибку объекта ([hub § has-diff][scm-repository-selection-has-diff]).
+
+Наполнение — `scm/<upstream>/repository-enrichment/has-diff.md`. Проверка —
+`scm/<upstream>/repository-enumeration/has-diff.md`.
+
 ### `uid`
 
 Стабильный идентификатор для дедупликации, журнала и внутренних ссылок в процессе
@@ -156,10 +176,10 @@ Git Herder. Два репозитория с разными `uid` **не** сч�
 
 ## Инварианты
 
-- Все восемь ключей верхнего уровня **обязательны** в каждой карточке.
+- Все девять ключей верхнего уровня **обязательны** в каждой карточке.
 - `url` непустой после list; задания обогащения его **не** заменяют.
 - `labels` и `branches` — массивы (не `null`); минимум `[]`. `properties` —
-  объект (не `null`); минимум `{}`.
+  объект (не `null`); минимум `{}`. `hasDiff` — boolean (не `null`).
 - Семантика полей карточки **не** дублируется в hub и в
   `repository-enumeration/*` — только ссылки на эту спеку.
 
@@ -180,4 +200,5 @@ Git Herder. Два репозитория с разными `uid` **не** сч�
 [scm-repository-selection-qt]: scm-repository-selection.md#qt-теги
 [scm-repository-selection-qa]: scm-repository-selection.md#qa-атрибуты
 [scm-repository-selection-has-branch]: scm-repository-selection.md#has-branch
+[scm-repository-selection-has-diff]: scm-repository-selection.md#has-diff
 [cli-on-error]: ../cli/index.md#повторы-и---on-error

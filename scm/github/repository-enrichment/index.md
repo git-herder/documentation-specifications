@@ -15,6 +15,7 @@ HTTP выполняет, написано в файле строки. Пара �
 | ---- | ---- | --------------------- |
 | `properties` | [qa.md](qa.md) | задан хотя бы один `--qa` |
 | `branches` | [has-branch.md](has-branch.md) | задан хотя бы один `--has-branch` |
+| `hasDiff` | [has-diff.md](has-diff.md) | задан `--has-diff` |
 
 Для `--qt` отдельного HTTP обогащения **нет** — `labels` из ответа
 Search ([listing/qt.md][listing-qt],

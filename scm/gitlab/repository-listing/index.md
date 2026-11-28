@@ -18,6 +18,8 @@ CLI → HTTP (server-side list). [base-enumeration.md](../base-enumeration.md),
 `qp`, `qn` — только [enumeration/](../repository-enumeration/index.md).
 `has-branch` отрабатывает заданием обогащения и клиентским фильтром —
 [hub § has-branch][scm-repository-selection-has-branch].
+`has-diff` — тем же контуром, query list не добавляет —
+[hub § has-diff][scm-repository-selection-has-diff].
 
 Обогащение карточек после листинга —
 [repository-enrichment/index.md](../repository-enrichment/index.md).
@@ -31,4 +33,5 @@ CLI → HTTP (server-side list). [base-enumeration.md](../base-enumeration.md),
 [scm-repository-selection-qt]: ../../../platform/scm-repository-selection.md#qt-теги
 [scm-repository-selection-qa]: ../../../platform/scm-repository-selection.md#qa-атрибуты
 [scm-repository-selection-has-branch]: ../../../platform/scm-repository-selection.md#has-branch
+[scm-repository-selection-has-diff]: ../../../platform/scm-repository-selection.md#has-diff
 [options-include-inactive]: ../repository-selection-options.md#include-inactive

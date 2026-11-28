@@ -51,7 +51,8 @@ Query-параметры list (кроме правил сборки `q`):
 
 Лимит выдачи Search API — [github-search-repositories].
 
-Клиентская фильтрация: `--qt`, `--qa` (частично), `--has-branch` —
+Клиентская фильтрация: `--qt`, `--qa` (частично), `--has-branch`,
+`--has-diff` —
 [enumeration/][enumeration-index].
 `--qp`, `--qn` — только Search `q` ([listing/][listing-index]), см.
 [enumeration § назначение][enumeration-scope].
@@ -105,6 +106,7 @@ GitHub для list использует **keyset-based** пагинацию че
 | `labels`      | `topics`             | Каждый элемент `topics` → одна строка в `labels`; нет `topics` или пустой массив — `[]` |
 | `properties`  | —                    | Из ответа list — `{}`. При `--qa` — [enrichment qa][enrichment-qa] |
 | `branches`    | —                    | Из ответа list — `[]`. При `--has-branch` подтверждённые имена пишет [enrichment has-branch][enrichment-has-branch] |
+| `hasDiff`     | —                    | Из ответа list — `false`. При `--has-diff` значение пишет [enrichment has-diff][enrichment-has-diff] |
 
 ### uid {#uid}
 
@@ -116,7 +118,8 @@ GitHub для list использует **keyset-based** пагинацию че
 
 - Таблицы переносимых и extension-опций CLI — [hub][scm-repository-selection] и
   [repository-selection-options.md][github-options].
-- Клиентская фильтрация `--qt`, `--qa`, `--has-branch` (и реестр
+- Клиентская фильтрация `--qt`, `--qa`, `--has-branch`, `--has-diff` (и
+  реестр
   «только client-side») —
   [repository-enumeration/][enumeration-index]. `--qp`, `--qn` — только листинг.
 - Пошаговые HTTP-дозагрузки полей карточки —
@@ -138,6 +141,7 @@ GitHub для list использует **keyset-based** пагинацию че
 [enrichment-index]: repository-enrichment/index.md
 [enrichment-qa]: repository-enrichment/qa.md
 [enrichment-has-branch]: repository-enrichment/has-branch.md
+[enrichment-has-diff]: repository-enrichment/has-diff.md
 [enumeration-index]: repository-enumeration/index.md
 [enumeration-scope]: repository-enumeration/index.md#назначение-каталога
 [github-options]: repository-selection-options.md

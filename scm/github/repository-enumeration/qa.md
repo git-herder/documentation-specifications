@@ -27,7 +27,8 @@
 Нет ключа в `properties` → условие **не выполняется** (и для `!=` тоже: hub
 требует, чтобы ключ был).
 
-Все `--qa` — **AND** между собой, с `--qt` и с `--has-branch` (hub).
+Все `--qa` — **AND** между собой, с `--qt`, с `--has-branch` и с
+`--has-diff` (hub).
 
 <!-- LINKS -->
 [scm-repository-selection-qa]: ../../../platform/scm-repository-selection.md#qa-атрибуты

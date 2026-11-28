@@ -21,6 +21,7 @@
 | `qt` | [§ qt][scm-repository-selection-qt] | [qt.md](qt.md) | `labels` |
 | `qa` | [§ qa][scm-repository-selection-qa] | [qa.md](qa.md) | `properties` (операторы кроме `=`) |
 | `has-branch` | [§ has-branch][scm-repository-selection-has-branch] | [has-branch.md](has-branch.md) | `branches` |
+| `has-diff` | [§ has-diff][scm-repository-selection-has-diff] | [has-diff.md](has-diff.md) | `hasDiff` |
 
 `qp`, `qn` — только [listing](../repository-listing/index.md#сборка-q), файлов
 enumeration **нет**.
@@ -34,4 +35,5 @@ enumeration **нет**.
 [scm-repository-selection-qt]: ../../../platform/scm-repository-selection.md#qt-теги
 [scm-repository-selection-qa]: ../../../platform/scm-repository-selection.md#qa-атрибуты
 [scm-repository-selection-has-branch]: ../../../platform/scm-repository-selection.md#has-branch
+[scm-repository-selection-has-diff]: ../../../platform/scm-repository-selection.md#has-diff
 [adr-local-eval]: ../../../../../ADR/ADR-26102001-scm-repository-selection-evaluation.md

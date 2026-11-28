@@ -93,6 +93,7 @@ current = min(page × per_page, X-Total)
 | `labels`      | `topics`              | Каждый элемент `topics` → одна строка в `labels`; нет `topics` или пустой массив — `[]`. При резолве `qt` итоговое `labels` задаёт [enrichment/qt.md](repository-enrichment/qt.md) (не смешивать с topics). Без `qt` — только из `topics`, как выше. |
 | `properties`  | —                     | Из ответа list — `{}`. Наполнение — [enrichment/qa.md](repository-enrichment/qa.md)                                                                                                                                                                  |
 | `branches`    | —                     | Из ответа list — `[]`. При `--has-branch` подтверждённые имена пишет [enrichment/has-branch.md](repository-enrichment/has-branch.md)                                                                                                                |
+| `hasDiff`     | —                     | Из ответа list — `false`. При `--has-diff` значение пишет [enrichment/has-diff.md](repository-enrichment/has-diff.md)                                                                                                                                |
 
 ### uid {#uid}
 
@@ -121,7 +122,8 @@ current = min(page × per_page, X-Total)
 
 - Таблицы переносимых и extension-опций CLI — [hub](../../platform/scm-repository-selection.md) и
 [repository-selection-options.md](repository-selection-options.md).
-- Клиентская фильтрация `--qp`, `--qn`, `--qt`, `--qa`, `--has-branch` —
+- Клиентская фильтрация `--qp`, `--qn`, `--qt`, `--qa`, `--has-branch`,
+  `--has-diff` —
 [repository-enumeration/](repository-enumeration/index.md).
 - Пошаговые HTTP-дозагрузки полей карточки — [repository-enrichment/](repository-enrichment/index.md).
 - Реализацию в `application/`.

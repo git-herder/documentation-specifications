@@ -6,12 +6,13 @@
 
 ## Назначение каталога
 
-Здесь лежат **только** те опции `--q*`, для которых часть критерия проверяется
-**локально** на карточке. Один параметр — один файл.
+Здесь лежат критерии, для которых проверка (или её часть) идёт **локально**
+по карточке. Один параметр — один файл.
 
-Если опции **нет** в этом каталоге (и в реестре ниже), для GitHub она отрабатывает
-**только на стороне Search** — см. [repository-listing/](../repository-listing/index.md)
-(`qp`, `qn`, равенства `qa` в `q` и т.д.).
+Если критерия **нет** в этом каталоге (и в реестре ниже), для GitHub он
+отрабатывает **только на стороне Search** — см.
+[repository-listing/](../repository-listing/index.md)
+(`qp`, `qn`, равенства `qa` в `q`).
 
 ## Реестр
 
@@ -19,6 +20,7 @@
 | -------- | --- | ---- | ------------- |
 | `qt` | [§ qt][scm-repository-selection-qt] | [qt.md](qt.md) | `labels` |
 | `qa` | [§ qa][scm-repository-selection-qa] | [qa.md](qa.md) | `properties` (операторы кроме `=`) |
+| `has-branch` | [§ has-branch][scm-repository-selection-has-branch] | [has-branch.md](has-branch.md) | `branches` |
 
 `qp`, `qn` — только [listing](../repository-listing/index.md#сборка-q), файлов
 enumeration **нет**.
@@ -31,4 +33,5 @@ enumeration **нет**.
 [scm-repository-selection]: ../../../platform/scm-repository-selection.md
 [scm-repository-selection-qt]: ../../../platform/scm-repository-selection.md#qt-теги
 [scm-repository-selection-qa]: ../../../platform/scm-repository-selection.md#qa-атрибуты
+[scm-repository-selection-has-branch]: ../../../platform/scm-repository-selection.md#has-branch
 [adr-local-eval]: ../../../../../ADR/ADR-26102001-scm-repository-selection-evaluation.md

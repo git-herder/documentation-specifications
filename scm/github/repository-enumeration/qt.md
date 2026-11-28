@@ -26,7 +26,8 @@
 
 Сравнение *имени* с элементами `labels` — **точное**, с учётом регистра.
 
-Несколько `--qt` — **AND** (hub). То же AND с клиентской частью `--qa`.
+Несколько `--qt` — **AND** (hub). То же AND с клиентской частью `--qa`
+и с `--has-branch`.
 
 <!-- LINKS -->
 [scm-repository-selection-qt]: ../../../platform/scm-repository-selection.md#qt-теги

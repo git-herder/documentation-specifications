@@ -55,8 +55,9 @@ leaf → parents → `root`, иначе default `await`.
 
 ### Композиция
 
-Переносимые `--qp`, `--qn`, `--qt`, `--qa` и модификаторы действуют **вместе** (AND с
-hub); см. [listing/index.md](repository-listing/index.md).
+Переносимые `--qp`, `--qn`, `--qt`, `--qa`, `--has-branch` и модификаторы
+действуют **вместе** (AND с hub); см.
+[listing/index.md](repository-listing/index.md).
 
 ## Инварианты
 

@@ -18,7 +18,8 @@ listing / enrichment / enumeration: [ADR-26102201][adr-hub-extension].
 ## Назначение
 
 SCM-адаптер **наполняет** карточку для каждого репозитория в выборке. Карточка —
-вход для клиентской фильтрации `--qp`, `--qn`, `--qt`, `--qa` и для JSON-вывода
+вход для клиентской фильтрации `--qp`, `--qn`, `--qt`, `--qa`, `--has-branch`
+и для JSON-вывода
 команд, которые явно ссылаются на эту спеку (например [report](../cli/report/index.md)).
 
 Правила native API → поля карточки из list — **только** в
@@ -36,11 +37,13 @@ SCM-адаптер **наполняет** карточку для каждого
 | `description` | UTF-8 string | Неограниченная длина. Если у SCM нет описания — **`""`**; поле **всегда** присутствует. |
 | `labels` | массив string | Каждый элемент — один **тег** (или native-аналог, сведённый к строке тега) в UTF-8. Пустой массив `[]`, если тегов нет. Порядок **не** нормативен; повторы допустимы. Маппинг native → строки — `base-enumeration` per `upstream`. |
 | `properties` | объект string → scalar | Ключ — UTF-8 string (имя property). Значение — ровно один scalar: string, number (JSON number), boolean или **date** (JSON string). **Date** в карточке — профиль **data-timestamp** ([ADR-26101704][adr-timestamp]). Пустой объект `{}`, если custom properties нет. |
+| `branches` | массив string | Имена веток репозитория, UTF-8. Пустой массив `[]`, пока перечень не записан заданием обогащения или если API вернуло пустой перечень. Порядок **не** нормативен. Повтор одного имени в поле **не** хранится. Два смысла `[]` — [ниже](#branches). |
 
 ## JSON
 
-Нормативная сериализация — один JSON-объект с **ровно** семью ключами верхнего
-уровня: `uid`, `name`, `path`, `url`, `description`, `labels`, `properties`.
+Нормативная сериализация — один JSON-объект с **ровно** восемью ключами
+верхнего уровня: `uid`, `name`, `path`, `url`, `description`, `labels`,
+`properties`, `branches`.
 Типы — как в таблице.
 
 Пример (GitHub-подобный `uid` — строка):
@@ -62,7 +65,11 @@ SCM-адаптер **наполняет** карточку для каждого
     "reviewers": 3,
     "archived": false,
     "review_by": "2026-12-31T23:59:59.000+00:00"
-  }
+  },
+  "branches": [
+    "main",
+    "feature/foo-bar"
+  ]
 }
 ```
 
@@ -77,6 +84,7 @@ SCM-адаптер **наполняет** карточку для каждого
 | `--qn` | `name` |
 | `--qt` | `labels` |
 | `--qa` | `properties` |
+| `--has-branch` | `branches` |
 
 ### `qt` и `labels`
 
@@ -100,6 +108,23 @@ SCM-адаптер **наполняет** карточку для каждого
 | date (string) | строка **data-timestamp** после нормализации адаптером |
 
 Per-SCM алгоритм — `scm/<upstream>/repository-enumeration/qa.md`.
+
+### `has-branch` и `branches` {#branches}
+
+Критерий `--has-branch` —
+[hub § has-branch][scm-repository-selection-has-branch]
+(набор имён, разбор argv, равенство строк — только в hub). Поле карточки —
+массив `branches`.
+
+Пока задание обогащения `branches` не записало поле, значение `[]`
+не сообщает, есть ли у репозитория ветки. После успешной записи поле —
+полный перечень имён, который вернул API, а не подмножество
+`--has-branch`. Пустой перечень в успешной записи — `[]`: API не вернуло
+ни одного имени.
+
+Порядок элементов не нормативен. Одно и то же имя в поле не повторяется.
+Наполнение — `scm/<upstream>/repository-enrichment/has-branch.md`. Проверка
+набора — `scm/<upstream>/repository-enumeration/has-branch.md`.
 
 ### `uid`
 
@@ -128,10 +153,10 @@ Git Herder. Два репозитория с разными `uid` **не** сч�
 
 ## Инварианты
 
-- Все семь ключей верхнего уровня **обязательны** в каждой карточке.
+- Все восемь ключей верхнего уровня **обязательны** в каждой карточке.
 - `url` непустой после list; задания обогащения его **не** заменяют.
-- `labels` — массив (не `null`); минимум `[]`. `properties` — объект (не `null`);
-  минимум `{}`.
+- `labels` и `branches` — массивы (не `null`); минимум `[]`. `properties` —
+  объект (не `null`); минимум `{}`.
 - Семантика полей карточки **не** дублируется в hub и в
   `repository-enumeration/*` — только ссылки на эту спеку.
 
@@ -151,4 +176,5 @@ Git Herder. Два репозитория с разными `uid` **не** сч�
 [scm-repository-selection]: scm-repository-selection.md
 [scm-repository-selection-qt]: scm-repository-selection.md#qt-теги
 [scm-repository-selection-qa]: scm-repository-selection.md#qa-атрибуты
+[scm-repository-selection-has-branch]: scm-repository-selection.md#has-branch
 [cli-on-error]: ../cli/index.md#повторы-и---on-error

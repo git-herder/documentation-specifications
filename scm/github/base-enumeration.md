@@ -51,7 +51,8 @@ Query-параметры list (кроме правил сборки `q`):
 
 Лимит выдачи Search API — [github-search-repositories].
 
-Клиентская фильтрация: `--qt`, `--qa` (частично) — [enumeration/][enumeration-index].
+Клиентская фильтрация: `--qt`, `--qa` (частично), `--has-branch` —
+[enumeration/][enumeration-index].
 `--qp`, `--qn` — только Search `q` ([listing/][listing-index]), см.
 [enumeration § назначение][enumeration-scope].
 
@@ -103,6 +104,7 @@ GitHub для list использует **keyset-based** пагинацию че
 | `url`         | `html_url`           | Значение как UTF-8 string. Пустое, null или отсутствие — [карточка § url][scm-repository-card-url] |
 | `labels`      | `topics`             | Каждый элемент `topics` → одна строка в `labels`; нет `topics` или пустой массив — `[]` |
 | `properties`  | —                    | Из ответа list — `{}`. При `--qa` — [enrichment qa][enrichment-qa] |
+| `branches`    | —                    | Из ответа list — `[]`. При `--has-branch` — [enrichment has-branch][enrichment-has-branch] |
 
 ### uid {#uid}
 
@@ -114,7 +116,8 @@ GitHub для list использует **keyset-based** пагинацию че
 
 - Таблицы переносимых и extension-опций CLI — [hub][scm-repository-selection] и
   [repository-selection-options.md][github-options].
-- Клиентская фильтрация `--qt`, `--qa` (и реестр «только client-side») —
+- Клиентская фильтрация `--qt`, `--qa`, `--has-branch` (и реестр
+  «только client-side») —
   [repository-enumeration/][enumeration-index]. `--qp`, `--qn` — только листинг.
 - Пошаговые HTTP-дозагрузки полей карточки —
   [repository-enrichment/][enrichment-index].
@@ -134,6 +137,7 @@ GitHub для list использует **keyset-based** пагинацию че
 [listing-scope]: repository-listing/scope.md
 [enrichment-index]: repository-enrichment/index.md
 [enrichment-qa]: repository-enrichment/qa.md
+[enrichment-has-branch]: repository-enrichment/has-branch.md
 [enumeration-index]: repository-enumeration/index.md
 [enumeration-scope]: repository-enumeration/index.md#назначение-каталога
 [github-options]: repository-selection-options.md

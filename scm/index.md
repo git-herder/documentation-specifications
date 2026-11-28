@@ -69,8 +69,9 @@ View **SCM Listing**, view **SCM Enrichment** и процесс `id-649305ae`
    `repository-enrichment/` текущего `upstream` после резолва.
 3. **Клиентская фильтрация** — **после** обогащения: сборка фильтров из
 
-   Invocation (параметры `--qp`, `--qn`, `--qt`, `--qa` и extension, где
-   применимо), затем [repository-enumeration][enumeration-github].
+   Invocation (параметры `--qp`, `--qn`, `--qt`, `--qa`, `--has-branch`
+   и extension, где применимо), затем
+   [repository-enumeration][enumeration-github].
    **RetryingQueue на этом этапе не используется.**
 
 ### Подготовка клиентов

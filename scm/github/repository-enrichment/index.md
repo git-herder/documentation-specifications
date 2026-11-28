@@ -13,6 +13,7 @@ HTTP выполняет, написано в файле строки. Пара �
 | Поле | Файл | Условие после резолва |
 | ---- | ---- | --------------------- |
 | `properties` | [qa.md](qa.md) | задан хотя бы один `--qa` |
+| `branches` | [has-branch.md](has-branch.md) | задан хотя бы один `--has-branch` |
 
 Для `--qt` отдельного HTTP обогащения **нет** — `labels` из ответа
 Search ([listing/qt.md][listing-qt],

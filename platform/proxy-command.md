@@ -30,7 +30,14 @@ githerd [глобальные опции] <команда> [флаги преф�
 
 - все [глобальные флаги][cli-index];
 - `--qn` и `--qp` — повторяемые строки отбора;
+- `--has-branch` — повторяемая строка отбора;
+- `--has-diff` и `--is-on` — по одной строке отбора;
 - `--interactive` (`-i`) и `--all` (`-A`).
+
+Смысл трёх опций состояния веток — [резолвер][resolver-branch]. Разбор
+`--has-branch` и `--has-diff` — [ветки][scm-has-branch] и
+[различие рефов][scm-has-diff]. Правила `--is-on` —
+[резолвер][resolver-is-on].
 
 Токен известного флага префикса узнаётся в тех же формах, что в
 [синтаксисе опций][cli-syntax]: длинное имя, `--имя=значение`, один
@@ -107,10 +114,13 @@ githerd pull --rebase -- -h
 
 ## Профиль
 
-Из профиля в эту команду входят ключи `qn`, `qp`, `interactive`, `all`
-и глобальные ключи по [правилам резолва][resolve]. Хвост из профиля не
-читается. Повторы `--qn` и `--qp`: если флаг задан в командной строке,
-берётся только она — [резолв с профилем][repeat-resolve].
+Из профиля в эту команду входят ключи `qn`, `qp`, `has-branch`,
+`has-diff`, `is-on`, `interactive`, `all` и глобальные ключи по
+[правилам резолва][resolve]. Хвост из профиля не читается. Повторы
+`--qn`, `--qp` и `--has-branch`: если флаг задан в командной строке,
+берётся только она — [резолв с профилем][repeat-resolve]. То же
+происхождение у `--has-diff` и `--is-on`. `has-diff` и `is-on` массивом
+не задаются — [опции состояния веток][resolver-branch].
 
 `--retries-number` входит в резолв как глобальный флаг. На ошибки копий
 он не тратится — [поток выполнения](#поток-выполнения).
@@ -122,8 +132,10 @@ githerd pull --rebase -- -h
 2. Собирает настройки префикса с профилем.
 3. Проверяет префикс. Флаг без значения — код `2`. Прочие ошибки
    настроек — код `1` по [кодам выхода CLI][cli-exit], в том числе
-   `--all` вместе с `--interactive` по [порогу][mass-confirm]. Поиск
-   не начинается.
+   `--all` вместе с `--interactive` по [порогу][mass-confirm] и негодный
+   разбор `--has-branch`, `--has-diff` или `--is-on` —
+   [ветки][scm-has-branch], [различие рефов][scm-has-diff] и
+   [`--is-on`][resolver-is-on]. Поиск не начинается.
 4. Если `all` включён значением из argv, а в хвосте нет токена
    `--all`, до поиска печатает на stdout одну строку. В ней токены
    argv, которые включили `all`, в их порядке и общий текст:
@@ -137,9 +149,8 @@ githerd pull --rebase -- -h
    строку не получают: stdout версии — одна строка по
    [контракту версии][cli-version], затем код `0`.
 5. Ищет рабочие копии в `--workspace` через
-   [поиск рабочих копий][resolver], задавая методы `Path` — значения
-   `--qp`, `Name` — значения `--qn` и `Interactive` — `--interactive`.
-   Критериев отбора не задаёт.
+   [поиск рабочих копий][resolver]. Методы — в
+   [порядке вызовов][resolver-order]. Своего критерия ветки нет.
 6. Если копий нет — код `0`.
 7. Сверяет число копий с [порогом подтверждения][mass-confirm].
    Отказ — код `0`.
@@ -282,6 +293,11 @@ Stdout и stderr процесса на консоль не попадают: т�
 [git-https]: ../cli/index.md#--git-https-token
 [mass-confirm]: mass-confirm.md
 [resolver]: git-working-copies-resolver.md
+[resolver-branch]: git-working-copies-resolver.md#опции-состояния-веток
+[resolver-order]: git-working-copies-resolver.md#порядок-вызовов
+[resolver-is-on]: git-working-copies-resolver.md#is-on
+[scm-has-branch]: scm-repository-selection.md#has-branch
+[scm-has-diff]: scm-repository-selection.md#has-diff
 [resolve]: profiles.md#порядок-выбора-значения
 [repeat-resolve]: scm-repository-selection.md#резолв-с-профилем
 [git-step]: git-step-status.md

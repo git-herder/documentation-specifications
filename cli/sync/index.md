@@ -33,17 +33,23 @@ githerd [глобальные опции] sync <branch-name> [опции sync]
 | --- | ---------- |
 | `--qn` | Повторяемая строка, по умолчанию не задана. Условие на имя копии. Сопоставление — [поиск рабочих копий][resolver]. |
 | `--qp` | Повторяемая строка, по умолчанию не задана. Условие на путь копии. Сопоставление — [поиск рабочих копий][resolver]. |
+| `--has-branch` | Повторяемая строка, по умолчанию не задана. Наличие локальных веток. Разбор — [hub][scm-has-branch], эффект — [резолвер][resolver-branch]. |
+| `--has-diff` | Одна строка, по умолчанию не задана. Различие пары рефов. Разбор — [hub][scm-has-diff], эффект — [резолвер][resolver-branch]. |
+| `--is-on` | Одна строка, по умолчанию не задана. Текущая ветка копии. Правила — [резолвер][resolver-is-on]. |
 | `--remote` | Имя, по умолчанию `origin`. Ремот получения и отправки. Пустое имя после сборки настроек — код `1` до поиска. |
 | `--interactive` (`-i`) | Логический, по умолчанию выключен. Интерактивный отбор после программных фильтров. Передаётся [поиску рабочих копий][resolver]. |
 | `--all` (`-A`) | Логический, по умолчанию выключен. Не спрашивать [порог подтверждения][mass-confirm], когда копий больше 10. |
 | `--git-pull-opts` | Повторяемая строка, по умолчанию не задана. Аргументы `git pull`, по одному на повтор — [передача параметров git][git-pass]. |
 | `--git-push-opts` | Повторяемая строка, по умолчанию не задана. Аргументы `git push`, по одному на повтор — [передача параметров git][git-pass]. |
 
-В профиле YAML те же ключи без `--`: `qn`, `qp`, `remote`,
-`interactive`, `all`, `git-pull-opts`, `git-push-opts`. Ключ `branch` —
-значение `<branch-name>` ([профили][profiles]). Логические флаги — по
-[синтаксису опций][cli-syntax]. Повтор в профиле — скаляр или
-последовательность ([структура YAML][profiles-yaml]).
+В профиле YAML те же ключи без `--`: `qn`, `qp`, `has-branch`,
+`has-diff`, `is-on`, `remote`, `interactive`, `all`, `git-pull-opts`,
+`git-push-opts`. Ключ `branch` — значение `<branch-name>`
+([профили][profiles]). Логические флаги — по
+[синтаксису опций][cli-syntax]. Повтор в профиле у повторяемых ключей —
+скаляр или последовательность ([структура YAML][profiles-yaml]).
+`has-diff` и `is-on` массивом не задаются —
+[опции состояния веток][resolver-branch].
 
 `--git-https-token` — глобальный флаг, не опция `sync`. Пустое значение
 не подставляется. Непустое значение подставляется в URL этого запуска
@@ -69,17 +75,20 @@ userinfo. `--token` в процесс `git` не передаётся. Спис�
    Повтор `--git-pull-opts` и `--git-push-opts`: если флаг задан в
    командной строке, берётся только она, список из профиля не
    подмешивается — то же правило происхождения, что у повторяемых
-   критериев ([резолв с профилем][repeat-resolve]).
+   критериев ([резолв с профилем][repeat-resolve]). Происхождение
+   `--has-branch`, `--has-diff` и `--is-on` — то же правило.
 2. Проверяет параметры и при ошибке завершается с кодом `1`, ничего не
    ища. Так бывает, если заданы сразу `--interactive` и `--all` — по
    [порогу подтверждения][mass-confirm]; если нет `<branch-name>` ни
    аргументом, ни ключом профиля; если имя ветки или имя `--remote`
-   пустое; если среди `--git-pull-opts` или `--git-push-opts` есть
-   [запрещённый аргумент][git-deny].
+   пустое; если разбор `--has-branch`, `--has-diff` или `--is-on` не
+   прошёл — [ветки][scm-has-branch], [различие рефов][scm-has-diff] и
+   [`--is-on`][resolver-is-on]; если среди `--git-pull-opts` или
+   `--git-push-opts` есть [запрещённый аргумент][git-deny].
 3. Ищет рабочие копии в `--workspace` через
-   [поиск рабочих копий][resolver], задавая методы `Path` — значения
-   `--qp`, `Name` — значения `--qn` и `Interactive` — `--interactive`,
-   и критерий `OnBranch(<branch-name>)`. Сравнение имени ветки точное.
+   [поиск рабочих копий][resolver]. Методы — в
+   [порядке вызовов][resolver-order]. Собственный критерий —
+   `OnBranch(<branch-name>)`. Сравнение имени ветки точное.
    Отделённый `HEAD` и любая другая ветка отбрасываются, строка
    [итога][result] по ним не печатается; это не ошибка критерия. Ошибка
    критерия — код `1` по [резолверу][resolver].
@@ -343,6 +352,11 @@ stdout. Если обе пусты: `pull failed` или `push failed`. Свои
 [git-deny]: #запрещённые-аргументы
 [clone-deny]: ../clone/index.md#запрещённые-аргументы
 [resolver]: ../../platform/git-working-copies-resolver.md
+[resolver-branch]: ../../platform/git-working-copies-resolver.md#опции-состояния-веток
+[resolver-order]: ../../platform/git-working-copies-resolver.md#порядок-вызовов
+[resolver-is-on]: ../../platform/git-working-copies-resolver.md#is-on
+[scm-has-branch]: ../../platform/scm-repository-selection.md#has-branch
+[scm-has-diff]: ../../platform/scm-repository-selection.md#has-diff
 [mass-confirm]: ../../platform/mass-confirm.md
 [git-https]: ../index.md#--git-https-token
 [queue]: ../../platform/retrying-queue.md

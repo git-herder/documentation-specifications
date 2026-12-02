@@ -112,6 +112,36 @@ githerd [глобальные опции] skill [опции skill]
   команду не копируются. Новая команда попадает в навык тем, что у неё
   появляется такой контракт. Отдельного списка команд в этой спеке нет.
 
+В теле файла, и у `SKILL.md`, и у `githerd.md`, есть одна и та же
+английская фраза. В ней стоит версия поставки, которая файл записала:
+строка целиком, как её печатает `githerd --version`
+([`--version`][cli-version]). Отдельного поля, которое агент может
+отбросить, нет.
+
+```text
+This skill was written by "githerd version <semver>". Do not compare
+versions before every call. If githerd rejects the invocation (unknown
+command, unknown flag, parse failure, or a non-zero exit before it
+works on repositories), run "githerd --version". If the printed line
+differs, tell the user this skill is out of date and stop. Do not retry
+that invocation. A failure of one repository inside a run githerd
+already accepted is not this case.
+```
+
+Кавычки в файле стоят вокруг строки `--version` целиком: слова
+`githerd version` и номер без буквы `v`. Вместо `<semver>` подставляется
+этот номер.
+
+Фраза задаёт агенту такое правило. Перед каждым вызовом версию не
+сверять. Если сам вызов `githerd` не удался, выполнить
+`githerd --version`. Вызов не удался, когда поставка его не приняла:
+неизвестная команда, неизвестный флаг, отказ разбора, ненулевой код до
+работы по репозиториям. Ошибка одной копии внутри прогона, который
+поставка уже ведёт (конфликт, отказ `git` на одной копии), сюда не
+входит. Когда напечатанная строка версии отличается от строки в навыке,
+агент говорит об этом пользователю и останавливается. Упавший вызов он
+не повторяет.
+
 Таблицы флагов команд здесь не повторяются.
 
 ## Коды выхода
@@ -130,7 +160,9 @@ githerd [глобальные опции] skill [опции skill]
   дополняется.
 - С `--force` файлы набора заменяются целиком, чужие файлы рядом не
   меняются.
-- Текст навыка описывает ту поставку, которая выполняет команду.
+- Вшитая поверхность команд описывает поставку, которая файл записала.
+- При падении вызова `githerd` агент сравнивает версию из навыка с
+  запущенной и не продолжает попытки, если строки разошлись.
 
 ## Трассировка вверх
 
@@ -161,6 +193,7 @@ githerd [глобальные опции] skill [опции skill]
 [cli-workspace]: ../index.md#workspace
 [cli-syntax]: ../index.md#синтаксис-опций
 [cli-exit]: ../index.md#коды-выхода
+[cli-version]: ../index.md#--version
 [profiles]: ../../platform/profiles.md
 [profile-paths]: ../../platform/profiles.md#пути
 [interactive]: ../../platform/interactive-selection.md

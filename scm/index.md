@@ -134,6 +134,18 @@ View **SCM Listing**, view **SCM Enrichment** и процесс `id-649305ae`
 | `github` | [repository-listing/scm-search.md][scm-search-github] |
 | `gitlab` | [repository-listing/scm-search.md][scm-search-gitlab] |
 
+## Ветка `--repo` {#ветка-repo}
+
+[Закрытый перечень][hub-repo] не выполняет алгоритм `--q*` и не идёт
+в ветку `--scm-search`. Карточки даёт точечное чтение текущего
+`upstream`, по порядку путей. Листинг, обе клиентские фильтрации и
+обогащение не вызываются.
+
+| `upstream` | Контракт |
+| ---------- | -------- |
+| `github` | [repository-lookup.md][lookup-github] |
+| `gitlab` | [repository-lookup.md][lookup-gitlab] |
+
 ## Не здесь
 
 - Синтаксис и композиция `--q*`, ошибки до старта — hub.
@@ -154,6 +166,9 @@ View **SCM Listing**, view **SCM Enrichment** и процесс `id-649305ae`
 [base-enumeration-github]: github/base-enumeration.md
 [scm-search-github]: github/repository-listing/scm-search.md
 [scm-search-gitlab]: gitlab/repository-listing/scm-search.md
+[hub-repo]: ../platform/scm-repository-selection.md#repo
+[lookup-github]: github/repository-lookup.md
+[lookup-gitlab]: gitlab/repository-lookup.md
 [repository-selection]: ../../product-intent/capability/platform/repository-selection.md
 [arch-readme]: ../../architecture/README.md
 [archimate]: ../../architecture/git-herder.archimate

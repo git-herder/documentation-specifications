@@ -11,6 +11,12 @@ working copies, call `githerd`. Work on a single repository stays with `git`.
 Do not record a profile name, a host, or which repositories belong to a set.
 The person supplies those.
 
+When the person names the working copies or the remote repositories, pass
+each with repeated `--repo` (`-r`). A relative path is relative to
+`--workspace`. For `report` and `clone` the value is the repository path on
+the platform (`owner/name` or `group/subgroup/project`), not a disk path.
+Do not add search flags, `--all`, or `--interactive` to that invocation.
+
 This skill was written by "{{version_line}}". Do not compare versions before
 every call. If githerd rejects the invocation (unknown command, unknown flag,
 parse failure, or a non-zero exit before it works on repositories), run

@@ -47,7 +47,7 @@ specifications/
 | Контракт команды `<name>` | `cli/<name>/index.md` | по мере появления команд |
 | Журнал выполнения, JSON, sinks, redaction | [platform/logging.md](platform/logging.md) | актуально |
 | Профили, резолв конфигурации (CLI, YAML, builtin) | [platform/profiles.md](platform/profiles.md) | актуально |
-| Критерии SCM-отбора, переносимые (`--qp`, `--qn`, `--qt`, `--qa`, `--has-branch`, `--has-diff`, `--scm-search`, `--scope`) | [platform/scm-repository-selection.md](platform/scm-repository-selection.md) | актуально |
+| Критерии SCM-отбора, переносимые (`--qp`, `--qn`, `--qt`, `--qa`, `--has-branch`, `--has-diff`, `--scm-search`, `--scope`, `--repo`) | [platform/scm-repository-selection.md](platform/scm-repository-selection.md) | актуально |
 | Обобщённая карточка репозитория (cross-SCM) | [platform/scm-repository-card.md](platform/scm-repository-card.md) | актуально |
 | SCM-отбор, options GitHub | [scm/github/repository-selection-options.md](scm/github/repository-selection-options.md) | актуально |
 | SCM-отбор, options GitLab | [scm/gitlab/repository-selection-options.md](scm/gitlab/repository-selection-options.md) | актуально |
@@ -82,7 +82,9 @@ specifications/
 | Шаблон навыка `githerd` | [cli/skill/templates/githerd.md](cli/skill/templates/githerd.md) | актуально |
 | Интерактивный отбор списка | [platform/interactive-selection.md](platform/interactive-selection.md) | актуально |
 | Порог подтверждения массовой операции | [platform/mass-confirm.md](platform/mass-confirm.md) | актуально |
-| Поиск и отбор рабочих копий (`GitWorkingCopiesResolver`) | [platform/git-working-copies-resolver.md](platform/git-working-copies-resolver.md) | актуально |
+| Поиск и отбор рабочих копий (`GitWorkingCopiesResolver`), закрытый перечень `--repo` | [platform/git-working-copies-resolver.md](platform/git-working-copies-resolver.md) | актуально |
+| Точечное чтение репозитория GitHub (`--repo`) | [scm/github/repository-lookup.md](scm/github/repository-lookup.md) | актуально |
+| Точечное чтение репозитория GitLab (`--repo`) | [scm/gitlab/repository-lookup.md](scm/gitlab/repository-lookup.md) | актуально |
 | Ход долгого шага `git` (`sync`, `clone`, `publish`, `merge`, `switch`, `pull`, `push`, `fetch`, `remote`) | [platform/git-step-status.md](platform/git-step-status.md) | актуально |
 
 Не дублируйте таблицы глобальных флагов и инварианты платформы вне SSOT —

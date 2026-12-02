@@ -78,6 +78,7 @@ specifications/
 | Контракт команды `push` | [cli/push/index.md](cli/push/index.md) | актуально |
 | Контракт команды `fetch` | [cli/fetch/index.md](cli/fetch/index.md) | актуально |
 | Контракт команды `remote` | [cli/remote/index.md](cli/remote/index.md) | актуально |
+| Контракт команды `skill` | [cli/skill/index.md](cli/skill/index.md) | актуально |
 | Интерактивный отбор списка | [platform/interactive-selection.md](platform/interactive-selection.md) | актуально |
 | Порог подтверждения массовой операции | [platform/mass-confirm.md](platform/mass-confirm.md) | актуально |
 | Поиск и отбор рабочих копий (`GitWorkingCopiesResolver`) | [platform/git-working-copies-resolver.md](platform/git-working-copies-resolver.md) | актуально |
